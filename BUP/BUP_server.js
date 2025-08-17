@@ -2,6 +2,13 @@ const express = require("express");
 const { ApolloServer, gql } = require("apollo-server-express");
 
 // 1. GraphQL Schema
+
+//typeDefs = GraphQL schema (blueprint of the API).
+
+//Book type → Describes the shape of a book object (id, title, author).
+
+//Query type → Defines available read operations. Here, books will return a list of Book objects.
+
 const typeDefs = gql`
   type Book {
     id: ID!
@@ -21,11 +28,26 @@ const books = [
 ];
 
 // 3. Resolvers
+
+// Resolvers = functions that actually return data for each field in the schema.
+
+// Here: when a query asks for books, return the books array.
+
 const resolvers = {
   Query: {
     books: () => books,
   },
 };
+
+// 4. start apollo server
+
+// Creates an Express app.
+
+// Creates an Apollo Server with our schema and resolvers.
+
+// Starts it on port 4000.
+
+// The API endpoint becomes: http://localhost:4000/graphql.
 
 async function startServer() {
   const app = express();
