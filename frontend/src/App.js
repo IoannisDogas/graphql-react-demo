@@ -4,4 +4,7 @@
 
 // 3. Run the GET_BOOKS query.
 
-// 4. Render the Books component that queries and displays data.
+// 4. Run the ADD_BOOK query.
+
+// 5a. Render the Books component that queries and displays data.
+// 5b. Render the AddBookForm component that adds new books.

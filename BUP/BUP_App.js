@@ -55,7 +55,7 @@ function Books() {
   );
 }
 
-// 4. Add book
+// 4. Run the ADD_BOOK query.
 
 const AddBookForm = () => {
   const [title, setTitle] = useState("");
@@ -95,7 +95,9 @@ const AddBookForm = () => {
   );
 };
 
-// 5. Render the Books component that queries and displays data.
+// 5a. Render the Books component that queries and displays data.
+// 5b. Render the AddBookForm component that adds new books.
+
 function App() {
   return (
     <ApolloProvider client={client}>
