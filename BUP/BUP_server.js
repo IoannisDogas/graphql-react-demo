@@ -16,6 +16,10 @@ const typeDefs = gql`
     author: String!
   }
 
+  type Mutation {
+    addBook(title: String!, author: String!): Book
+  }
+
   type Query {
     books: [Book]
   }
@@ -36,6 +40,13 @@ const books = [
 const resolvers = {
   Query: {
     books: () => books,
+  },
+  Mutation: {
+    addBook: (_, args) => {
+      const newBook = { id: String(books.length + 1), ...args };
+      books.push(newBook);
+      return newBook;
+    },
   },
 };
 
