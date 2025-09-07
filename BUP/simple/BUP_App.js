@@ -36,10 +36,24 @@ const ADD_BOOK = gql`
   }
 `;
 
+const DELETE_BOOK = gql`
+  mutation DeleteBook($id: ID!) {
+    deleteBook(id: $id) {
+      id
+      title
+      author
+    }
+  }
+`;
+
 // 3. Run the GET_BOOKS query.
 
 function Books() {
   const { loading, error, data } = useQuery(GET_BOOKS);
+
+  const [deleteBook] = useMutation(DELETE_BOOK, {
+    refetchQueries: [{ query: GET_BOOKS }],
+  });
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
@@ -48,7 +62,12 @@ function Books() {
     <ul>
       {data.books.map((book) => (
         <li key={book.id}>
-          <strong>{book.title}</strong> — {book.author}
+          {book.title} - {book.author}
+          <button
+            style={{ marginLeft: "10px" }}
+            onClick={() => deleteBook({ variables: { id: book.id } })}>
+            Delete
+          </button>
         </li>
       ))}
     </ul>
