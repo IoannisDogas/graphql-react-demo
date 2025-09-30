@@ -10,7 +10,7 @@ const typeDefs = gql(
 
 // Utility functions to read/write JSON file
 const loadBooks = () => {
-  const data = fs.readFileSync(path.join(__dirname, "books.json"));
+  const data = fs.readFileSync(path.join(__dirname, "books.json"), "utf8");
   return JSON.parse(data);
 };
 
