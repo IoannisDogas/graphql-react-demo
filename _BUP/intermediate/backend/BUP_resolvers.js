@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-// Utility functions to read/write JSON file
+// 1. Utility functions to read/write JSON file
 const loadBooks = () => {
   const data = fs.readFileSync(path.join(__dirname, "books.json"), "utf8");
   return JSON.parse(data);
@@ -14,7 +14,7 @@ const saveBooks = (books) => {
   );
 };
 
-// Resolvers
+// 2. Resolvers
 
 // Resolvers = functions that actually return data for each field in the schema.
 

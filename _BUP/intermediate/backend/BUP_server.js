@@ -4,12 +4,12 @@ const { ApolloServer, gql } = require("apollo-server-express");
 const fs = require("fs");
 const path = require("path");
 
-// Load schema from schema.graphql
+// 1. Load schema from schema.graphql
 const typeDefs = gql(
   fs.readFileSync(path.join(__dirname, "schema.graphql"), "utf8")
 );
 
-// start apollo server
+// 2. start apollo server
 
 // Creates an Express app.
 
