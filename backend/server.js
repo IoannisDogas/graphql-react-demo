@@ -9,7 +9,7 @@ const typeDefs = gql(
   fs.readFileSync(path.join(__dirname, "schema.graphql"), "utf8")
 );
 
-// 4. start apollo server
+// start apollo server
 
 // Creates an Express app.
 

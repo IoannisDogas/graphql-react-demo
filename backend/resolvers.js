@@ -14,7 +14,7 @@ const saveBooks = (books) => {
   );
 };
 
-// 3. Resolvers
+// Resolvers
 
 // Resolvers = functions that actually return data for each field in the schema.
 

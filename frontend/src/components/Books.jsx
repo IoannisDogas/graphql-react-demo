@@ -1,9 +1,4 @@
-import {
-  useQuery,
-  useMutation,
-  gql,
-} from "@apollo/client";
-
+import { useQuery, useMutation, gql } from "@apollo/client";
 
 // 1. GraphQL query → Ask for id, title, and author from the books query defined in server.js
 
@@ -29,8 +24,6 @@ const DELETE_BOOK = gql`
 
 // 2. Run the GET_BOOKS query.
 
-
-
 function Books() {
   const { loading, error, data } = useQuery(GET_BOOKS);
 
@@ -48,7 +41,8 @@ function Books() {
           {book.title} - {book.author}
           <button
             style={{ marginLeft: "10px" }}
-            onClick={() => deleteBook({ variables: { id: book.id } })}>
+            onClick={() => deleteBook({ variables: { id: book.id } })}
+          >
             Delete
           </button>
         </li>

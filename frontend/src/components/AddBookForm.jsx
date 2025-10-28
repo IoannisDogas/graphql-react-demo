@@ -1,9 +1,5 @@
 import React, { useState } from "react";
-import {
-  useMutation,
-  gql,
-} from "@apollo/client";
-
+import { useMutation, gql } from "@apollo/client";
 
 // 1. GraphQL query → Ask for id, title, and author from the books query defined in server.js
 
@@ -17,7 +13,6 @@ const GET_BOOKS = gql`
   }
 `;
 
-
 const ADD_BOOK = gql`
   mutation AddBook($title: String!, $author: String!) {
     addBook(title: $title, author: $author) {
@@ -28,7 +23,7 @@ const ADD_BOOK = gql`
   }
 `;
 
-// 4. Run the ADD_BOOK query.
+// 2. Run the ADD_BOOK query.
 
 const AddBookForm = () => {
   const [title, setTitle] = useState("");
