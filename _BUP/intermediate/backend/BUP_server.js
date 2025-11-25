@@ -1,8 +1,12 @@
-import { resolvers } from "./BUP_resolvers";
-const express = require("express");
-const { ApolloServer, gql } = require("apollo-server-express");
-const fs = require("fs");
-const path = require("path");
+import { resolvers } from "./resolvers.js";
+import express from "express";
+import { ApolloServer, gql } from "apollo-server-express";
+import { fileURLToPath } from "url";
+import fs from "fs";
+import path from "path";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // 1. Load schema from schema.graphql
 const typeDefs = gql(
