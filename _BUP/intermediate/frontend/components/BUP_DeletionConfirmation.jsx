@@ -1,76 +1,68 @@
-import { useMutation, gql } from "@apollo/client";
+import { gql, useMutation } from "@apollo/client";
 import { useState } from "react";
 
-const GET_BOOKS = gql`
-  query GetBooks {
-    books {
-      id
-      title
-      author
-    }
-  }
-`;
 
-const DELETE_BOOK = gql`
-  mutation DeleteBook($id: ID!) {
-    deleteBook(id: $id) {
-      id
-      title
-      author
-    }
-  }
-`;
+const GET_BOOKS=gql`
+query GetBooks{
+books{
+id
+title
+author
+}
+}`;
 
-const DeletionConfirmation = ({ bookId }) => {
-  const [confirmDeletion, setConfirmDeletion] = useState(false);
+const DELETE_BOOK=gql`
+mutation DeleteBook($id:ID!){
+deleteBook(id:$id){
+id,
+title
+author
+}
+}`;
 
-  const [deleteBook] = useMutation(DELETE_BOOK, {
-    refetchQueries: [{ query: GET_BOOKS }],
-  });
+const DeletionConfirmation=({bookId})=>{
+    const [confirmDeletion,setConfirmDeletion]=useState(false);
 
-  const handleDeletionPrompt = () => {
-    setConfirmDeletion(true);
-  };
+ const [deleteBook]=useMutation(DELETE_BOOK,{
+    refetchQueries:[{query:GET_BOOKS}]
+ });
 
-  const handleCancelDeletion = () => {
+const handleDeletionPrompt=()=>{
+setConfirmDeletion(true);
+};
+
+const handleCancelDeletion=()=>{
     setConfirmDeletion(false);
-  };
+}
 
-  let render = (
-    <div>
-      <button
-        style={{ marginLeft: "10px", cursor: "pointer" }}
-        onClick={handleDeletionPrompt}
-      >
-        Delete
-      </button>
-    </div>
-  );
+const handleDelete = async () => {
+  try {
+    await deleteBook({ variables: { id: bookId } });
+    setConfirmDeletion(false); 
+  } catch (err) {
+    console.error("Failed to delete:", err);
+  }
+};
 
-  if (confirmDeletion) {
-    render = (
-      <div
-        style={{
-          border: "2px solid red",
-          padding: "5px",
-          width: "fit-content",
-        }}
-      >
+return (
+  <div>
+    {confirmDeletion ? (
+      <>
         <p>Are you sure you want to delete this book?</p>
-        <button style={{ cursor: "pointer" }} onClick={handleCancelDeletion}>
-          No
-        </button>
-        <button
-          style={{ marginLeft: "10px", cursor: "pointer" }}
-          onClick={() => deleteBook({ variables: { id: bookId } })}
-        >
+        <button onClick={handleCancelDeletion}>No</button>
+        <button onClick={handleDelete} style={{ marginLeft: "10px" }}>
           Yes
         </button>
-      </div>
-    );
-  }
+      </>
+    ) : (
+      <button onClick={handleDeletionPrompt} style={{ marginLeft: "10px" }}>
+        Delete
+      </button>
+    )}
+  </div>
+);
 
-  return render;
-};
+
+}
 
 export default DeletionConfirmation;
