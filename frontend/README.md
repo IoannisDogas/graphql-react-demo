@@ -8,6 +8,18 @@
 
 # Setup process
 
+## create frontend
+
+npx create-react-app frontend
+cd frontend
+npm install @apollo/client graphql
+
+## create backend
+
+cd backend
+npm install
+npm install express apollo-server-express graphql
+
 ## structure frontend src
 
 - [components/](.\src\components)
