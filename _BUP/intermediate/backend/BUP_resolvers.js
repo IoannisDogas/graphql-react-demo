@@ -57,5 +57,18 @@ export const resolvers = {
     //   saveBooks(books);
     //   return deletedBook;
     // },
+    updateBook: (_, { id, title, author }) => {
+      const books = loadBooks();
+      const index = books.findIndex((b) => b.id === id);
+
+      if (index === -1) return null;
+
+      // We update only the fields provided
+      if (title !== undefined) books[index].title = title;
+      if (author !== undefined) books[index].author = author;
+
+      saveBooks(books);
+      return books[index];
+    },
   },
 };
