@@ -14,7 +14,7 @@ author
 const DELETE_BOOK=gql`
 mutation DeleteBook($id:ID!){
 deleteBook(id:$id){
-id,
+id
 title
 author
 }
