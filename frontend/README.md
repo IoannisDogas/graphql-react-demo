@@ -8,8 +8,13 @@
 
 # Setup process
 
+mkdir graphql-react-demo
+cd graphql-react-demo
+mkdir backend frontend
+
 ## create frontend
 
+cd graphql-react-demo
 npx create-react-app frontend
 cd frontend
 npm install @apollo/client graphql
@@ -17,8 +22,9 @@ npm install @apollo/client graphql
 ## create backend
 
 cd backend
-npm install
+npm init -y
 npm install express apollo-server-express graphql
+add server.js file with graphql backend code
 
 ## structure frontend src
 
