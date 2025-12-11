@@ -25,6 +25,15 @@ cd backend
 npm init -y
 npm install express apollo-server-express graphql
 add server.js file with graphql backend code
+in package.json:
+
+```
+"type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+
+```
 
 ## structure frontend src
 
