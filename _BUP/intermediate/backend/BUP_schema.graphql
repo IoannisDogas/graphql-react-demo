@@ -27,7 +27,6 @@ but every element must be a valid Book
 
 
 C) books: [Book!]!
-books: [Book!]!
 
 This is usually the nicest contract.
 
