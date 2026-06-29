@@ -26,6 +26,10 @@ if(loading) return <p>loading...</p>
 
 if(error) return <p>error {error.message}</p>;
 
+if(data.books.length===0){
+     return <p>There are no books.</p>;
+}
+
 return(
     <ul>
         {data.books.map((book)=>{

@@ -10,6 +10,34 @@ type Mutation {
   updateBook(id: ID!, title: String, author: String): Book
 }
 
+"""
+A) books: [Book]
+
+This means:
+
+books may be null.
+The list may contain null elements.
+
+B) books: [Book!]
+
+Now:
+
+the list itself may still be null
+but every element must be a valid Book
+
+
+C) books: [Book!]!
+books: [Book!]!
+
+This is usually the nicest contract.
+
+It means:
+
+the list is never null
+every item is never null
+
+The resolver must always return an array.
+"""
 type Query {
-  books: [Book]
+  books: [Book!]!
 }
