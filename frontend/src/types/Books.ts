@@ -40,6 +40,7 @@ export type UpdateBookData = {
 };
 
 export type UpdateBookVariables = {
+  id:string;
   title: string;
   author: string;
 };

@@ -16,8 +16,9 @@ const GET_BOOKS = gql`
 `;
 
 const UPDATE_BOOK = gql`
-  mutation UpdateBook($title: String, $author: String) {
-    updateBook(title: $title, author: $author) {
+  mutation UpdateBook($id: ID!, $title: String, $author: String) {
+    updateBook(id:$id, title: $title, author: $author) {
+    id
       title
       author
     }
@@ -41,7 +42,7 @@ const UpdateBookForm = ({ book }: UpdateBookFormProps) => {
 
     if (title.trim() !== "" && author.trim() !== "") {
       try {
-        await updateBook({ variables: { title, author } });
+        await updateBook({ variables: { id:book.id, title, author } });
         setIsEditing(false);
       } catch (error) {
         console.error(error);
