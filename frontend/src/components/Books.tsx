@@ -2,16 +2,7 @@
 import { gql, useQuery } from "@apollo/client";
 import UpdateBookForm from "./UpdateBookForm";
 import DeleteConfirmation from "./DeletionConfirmation";
-
-type Book = {
-  id: string;
-  title: string;
-  author: string;
-};
-
-type GetBooksData = {
-  books: Book[];
-};
+import type {GetBooksData } from "../types/Books";
 
 const GET_BOOKS = gql`
   query GetBooks {

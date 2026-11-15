@@ -2,17 +2,8 @@
 import { gql, useMutation } from "@apollo/client";
 import { useState } from "react";
 import type { SyntheticEvent,ChangeEvent } from "react";
+import type { Book,AddBookVariables } from "../types/Books";
 
-type Book = {
-  id: string;
-  title: string;
-  author: string;
-};
-
-type AddBookVariables = {
-  title: string;
-  author: string;
-};
 
 const GET_BOOKS = gql`
   query GetBooks {

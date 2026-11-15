@@ -2,24 +2,9 @@
 import { gql, useMutation } from "@apollo/client";
 import { useState } from "react";
 import type { SyntheticEvent } from "react";
+import type {DeleteConfirmationProps,DeleteBookData,DeleteBookVariables } from "../types/Books";
 
-type DeleteConfirmationProps = {
-  bookId: string;
-};
 
-type Book = {
-  id: string;
-  title: string;
-  author: string;
-};
-
-type DeleteBookData = {
-  deleteBook: Book;
-};
-
-type DeleteBookVariables = {
-  id: string;
-};
 
 const GET_BOOKS = gql`
   query GetBooks {
