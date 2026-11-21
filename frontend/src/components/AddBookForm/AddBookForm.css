@@ -1,0 +1,92 @@
+@media screen and (min-width: 320px) {
+
+
+.add-book-form-container{
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-content: flex-start;
+	align-items: stretch;
+}
+
+	.add-book-form-title {
+		order: 0;
+		flex: 0 1 90%;
+		align-self: auto;
+		}
+	
+	.add-book-form-author {
+		order: 0;
+		flex: 0 1 90%;
+		align-self: auto;
+		}
+
+    .add-book-form-title, .add-book-form-author {	
+        padding: 5px;
+		}
+
+.add-book-form-submit-button {
+	order: 0;
+	flex: 0 1 90%;
+	align-self: auto;
+	color: white;
+	background-color: navy;
+	padding: 10px 0;
+    border:1px solid black;
+    border-radius: 5px;
+}
+    .add-book-form-element{
+        margin: 5px 0;
+        font-size: 1rem;
+    }
+
+}
+
+@media screen and (min-width: 360px) {
+
+
+
+}
+
+@media screen and (min-width: 480px) {
+
+
+
+}
+
+@media screen and (min-width: 768px) {
+
+
+
+}
+
+@media screen and (min-width: 1024px) {
+
+
+
+}
+
+@media screen and (min-width: 1140px) {
+
+
+
+}
+
+@media screen and (min-width: 1400px) {
+
+
+
+}
+
+@media screen and (min-width: 2000px) {
+
+
+
+}
+
+@media screen and (min-width: 3000px) {
+
+
+
+}

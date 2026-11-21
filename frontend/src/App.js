@@ -1,6 +1,7 @@
+import "./App.css";
 import { ApolloClient, ApolloProvider, InMemoryCache } from "@apollo/client";
-import Books from "./components/Books";
-import AddBookForm from "./components/AddBookForm";
+import Books from "./components/Books/Books";
+import AddBookForm from "./components/AddBookForm/AddBookForm";
 // 1. Tell Apollo Client where the GraphQL server is (server.js runs here).
 
 const client = new ApolloClient({
@@ -14,8 +15,8 @@ const client = new ApolloClient({
 const App = () => {
   return (
     <ApolloProvider client={client}>
-      <div style={{ padding: "20px" }}>
-        <h1>📚 My Book List</h1>
+      <div className="app-container">
+        <h1 className="heading">📚 My Book List</h1>
         <AddBookForm />
         <Books />
       </div>

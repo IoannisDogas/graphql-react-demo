@@ -1,0 +1,144 @@
+@media screen and (min-width: 320px) {
+
+.book-list {
+	margin: 50px 0;
+	padding: 0 9%;
+}
+
+.book {
+	border-top: 1px solid navy;
+	padding: 5px;
+	margin: 10px 0;
+}
+
+.book-title {
+	font-weight: bold;
+	font-size: 1.4rem;
+	margin: 0 0 2px 0;
+}
+
+.book-author{
+    margin-top: 0;
+    font-size: 1rem;
+}
+
+.buttons-container{
+  display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-content: flex-start;
+	align-items: stretch;
+}
+
+.update-book-form-wrapper, .delete-book-form-wrapper{
+   	order: 0;
+	flex: 0 1 90%;
+	align-self: auto; 
+    font-size: 1rem;
+}
+
+.update-book-form-wrapper {
+	margin: 0 0 20px 0;
+}
+
+
+
+
+
+
+
+
+.update-book-form-container, .delete-book-form-container {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-content: flex-start;
+	align-items: stretch;
+	margin: 10px 0;
+	border: 1px solid black;
+	border-radius: 5px;
+	padding: 10px 0;
+}
+
+	.update-book-form-title {
+		order: 0;
+		flex: 0 1 90%;
+		align-self: auto;
+		}
+	
+	.update-book-form-author {
+		order: 0;
+		flex: 0 1 90%;
+		align-self: auto;
+		}
+
+    .update-book-form-title, .update-book-form-author {	
+        padding: 5px;
+		}
+
+.update-book-form-submit-button, .update-book-form-cancel-button, .delete-book-form-delete-button,.delete-book-form-cancel-button {
+	order: 0;
+	flex: 0 1 90%;
+	align-self: auto;
+	color: white;
+	background-color: navy;
+	padding: 10px 0;
+    border:1px solid black;
+    border-radius: 5px;
+}
+    .update-book-form-element, .delete-book-form-delete-button{
+        margin:0 0 25px 0;
+        font-size: 1rem;
+    }
+
+}
+
+@media screen and (min-width: 360px) {
+
+
+
+}
+
+@media screen and (min-width: 480px) {
+
+
+
+}
+
+@media screen and (min-width: 768px) {
+
+
+
+}
+
+@media screen and (min-width: 1024px) {
+
+
+
+}
+
+@media screen and (min-width: 1140px) {
+
+
+
+}
+
+@media screen and (min-width: 1400px) {
+
+
+
+}
+
+@media screen and (min-width: 2000px) {
+
+
+
+}
+
+@media screen and (min-width: 3000px) {
+
+
+
+}

@@ -1,8 +1,8 @@
-
+import './Books.css';
 import { gql, useMutation } from "@apollo/client";
 import { useState } from "react";
 import type { SyntheticEvent, ChangeEvent } from "react";
-import type {UpdateBookFormProps, UpdateBookData,UpdateBookVariables} from "../types/Books";
+import type {UpdateBookFormProps, UpdateBookData,UpdateBookVariables} from "../../types/Books";
 
 
 const GET_BOOKS = gql`
@@ -67,12 +67,13 @@ const UpdateBookForm = ({ book }: UpdateBookFormProps) => {
   };
 
   if (!isEditing) {
-    return <button onClick={handleUpdateClick}>Update</button>;
+    return <button  className='update-book-form-wrapper' onClick={handleUpdateClick}>Update</button>;
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input
+
+    <form onSubmit={handleSubmit} className='update-book-form-container'>
+      <input className='update-book-form-title update-book-form-element'
         name="title"
         type="text"
         value={title}
@@ -80,7 +81,7 @@ const UpdateBookForm = ({ book }: UpdateBookFormProps) => {
         placeholder="Title"
       />
 
-      <input
+      <input className='update-book-form-author update-book-form-element'
         name="author"
         type="text"
         value={author}
@@ -88,11 +89,11 @@ const UpdateBookForm = ({ book }: UpdateBookFormProps) => {
         placeholder="Author"
       />
 
-      <button type="submit" disabled={loading}>
+      <button type="submit" disabled={loading} className='update-book-form-submit-button update-book-form-element'>
         {loading ? "Updating..." : "Update"}
       </button>
 
-      <button type="button" onClick={handleCancel}>
+      <button type="button" onClick={handleCancel}className='update-book-form-cancel-button update-book-form-element'>
         Cancel
       </button>
 

@@ -1,8 +1,8 @@
-
+import './Books.css';
 import { gql, useMutation } from "@apollo/client";
 import { useState } from "react";
 import type { SyntheticEvent } from "react";
-import type {DeleteConfirmationProps,DeleteBookData,DeleteBookVariables } from "../types/Books";
+import type {DeleteConfirmationProps,DeleteBookData,DeleteBookVariables } from "../../types/Books";
 
 
 
@@ -56,23 +56,25 @@ const DeleteConfirmation = ({ bookId }: DeleteConfirmationProps) => {
   };
 
   if (!deleteIt) {
-    return <button onClick={handleDeleteButton}>Delete</button>;
+    return <button  className='delete-book-form-wrapper' onClick={handleDeleteButton}>Delete</button>;
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+
+    <form onSubmit={handleSubmit} className='delete-book-form-container'>
       <p>Are you sure?</p>
 
-      <button type="submit" disabled={loading}>
+      <button type="submit" disabled={loading} className='delete-book-form-delete-button'>
         {loading ? "Deleting..." : "Delete"}
       </button>
 
-      <button type="button" onClick={handleCancel}>
+      <button type="button" onClick={handleCancel} className='delete-book-form-cancel-button'>
         Cancel
       </button>
 
       {error && <p>{error.message}</p>}
     </form>
+
   );
 };
 

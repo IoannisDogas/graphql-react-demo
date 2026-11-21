@@ -1,8 +1,8 @@
-
+import './AddBookForm.css';
 import { gql, useMutation } from "@apollo/client";
 import { useState } from "react";
 import type { SyntheticEvent,ChangeEvent } from "react";
-import type { Book,AddBookVariables } from "../types/Books";
+import type { Book,AddBookVariables } from "../../types/Books";
 
 
 const GET_BOOKS = gql`
@@ -63,8 +63,8 @@ const handleAuthorChange = (e: ChangeEvent<HTMLInputElement>) => {
 };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input
+    <form onSubmit={handleSubmit} className="add-book-form-container">
+      <input className="add-book-form-title add-book-form-element"
         type="text"
         name="title"
         placeholder="Title"
@@ -72,7 +72,7 @@ const handleAuthorChange = (e: ChangeEvent<HTMLInputElement>) => {
         onChange={handleTitleChange}
       />
 
-      <input
+      <input className="add-book-form-author add-book-form-element"
         type="text"
         name="author"
         placeholder="Author"
@@ -80,7 +80,7 @@ const handleAuthorChange = (e: ChangeEvent<HTMLInputElement>) => {
         onChange={handleAuthorChange}
       />
 
-      <button type="submit" disabled={loading}>
+      <button type="submit" disabled={loading} className="add-book-form-submit-button add-book-form-element">
         {loading ? "Adding book..." : "Add book"}
       </button>
 
