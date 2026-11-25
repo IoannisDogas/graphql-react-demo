@@ -67,7 +67,7 @@ const UpdateBookForm = ({ book }: UpdateBookFormProps) => {
   };
 
   if (!isEditing) {
-    return <button  className='update-book-form-wrapper' onClick={handleUpdateClick}>Update</button>;
+    return <button  className='update-book-form-button' onClick={handleUpdateClick}>Update</button>;
   }
 
   return (

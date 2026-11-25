@@ -22,32 +22,6 @@
     font-size: 1rem;
 }
 
-.buttons-container{
-  display: flex;
-	flex-direction: row;
-	flex-wrap: wrap;
-	justify-content: center;
-	align-content: flex-start;
-	align-items: stretch;
-}
-
-.update-book-form-wrapper, .delete-book-form-wrapper{
-   	order: 0;
-	flex: 0 1 90%;
-	align-self: auto; 
-    font-size: 1rem;
-}
-
-.update-book-form-wrapper {
-	margin: 0 0 20px 0;
-}
-
-
-
-
-
-
-
 
 .update-book-form-container, .delete-book-form-container {
 	display: flex;
@@ -107,13 +81,17 @@
 
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 700px) {
 
 
+.update-book-form-container, .delete-book-form-container {
+	width: 48%;
+}
 
 }
 
 @media screen and (min-width: 1024px) {
+
 
 
 

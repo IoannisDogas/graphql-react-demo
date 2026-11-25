@@ -56,7 +56,7 @@ const DeleteConfirmation = ({ bookId }: DeleteConfirmationProps) => {
   };
 
   if (!deleteIt) {
-    return <button  className='delete-book-form-wrapper' onClick={handleDeleteButton}>Delete</button>;
+    return <button  className='delete-book-form-button' onClick={handleDeleteButton}>Delete</button>;
   }
 
   return (

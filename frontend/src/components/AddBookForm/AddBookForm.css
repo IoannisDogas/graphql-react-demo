@@ -55,15 +55,20 @@
 
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 700px) {
 
-
+.add-book-form-submit-button {
+	flex: 0 1 40%;
+}
 
 }
 
 @media screen and (min-width: 1024px) {
 
-
+	.add-book-form-container {
+	width: 50%;
+	margin: 0 auto;
+}
 
 }
 
@@ -75,7 +80,9 @@
 
 @media screen and (min-width: 1400px) {
 
-
+.add-book-form-container {
+	width: 40%;
+}
 
 }
 
