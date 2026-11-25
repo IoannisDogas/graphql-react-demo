@@ -33,7 +33,7 @@
 	color: white;
 	background-color: navy;
 	padding: 10px 0;
-    border:1px solid black;
+    border:2px solid black;
     border-radius: 5px;
 }
     .add-book-form-element{
@@ -59,6 +59,7 @@
 
 .add-book-form-submit-button {
 	flex: 0 1 40%;
+	 transition: all 0.6s;
 }
 
 }
@@ -74,6 +75,13 @@
 
 @media screen and (min-width: 1140px) {
 
+.add-book-form-submit-button:hover {
+	border-color: navy;
+	color: black;
+	background-color: white;
+	border-radius: 20px;
+
+}
 
 
 }
