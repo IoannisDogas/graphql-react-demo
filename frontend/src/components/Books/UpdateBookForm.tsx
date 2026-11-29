@@ -4,7 +4,6 @@ import { useState } from "react";
 import type { SyntheticEvent, ChangeEvent } from "react";
 import type {UpdateBookFormProps, UpdateBookData,UpdateBookVariables} from "../../types/Books";
 
-
 const GET_BOOKS = gql`
   query GetBooks {
     books {
@@ -25,10 +24,10 @@ const UPDATE_BOOK = gql`
   }
 `;
 
-const UpdateBookForm = ({ book }: UpdateBookFormProps) => {
-  const [isEditing, setIsEditing] = useState<boolean>(false);
+const UpdateBookForm = ({ book, activeAction, setActiveAction}: UpdateBookFormProps) => {
   const [title, setTitle] = useState<string>(book.title);
   const [author, setAuthor] = useState<string>(book.author);
+  const isEditing=activeAction?.type==='update' && activeAction.bookId===book.id;
 
   const [updateBook, { loading, error }] = useMutation<
     UpdateBookData,
@@ -43,7 +42,7 @@ const UpdateBookForm = ({ book }: UpdateBookFormProps) => {
     if (title.trim() !== "" && author.trim() !== "") {
       try {
         await updateBook({ variables: { id:book.id, title, author } });
-        setIsEditing(false);
+        setActiveAction(null);
       } catch (error) {
         console.error(error);
       }
@@ -59,15 +58,18 @@ const UpdateBookForm = ({ book }: UpdateBookFormProps) => {
   };
 
   const handleUpdateClick = () => {
-    setIsEditing(true);
+    setActiveAction({
+      type:'update',
+      bookId:book.id
+    });
   };
 
   const handleCancel = () => {
-    setIsEditing(false);
+    setActiveAction(null);
   };
 
   if (!isEditing) {
-    return <button  className='update-book-form-button' onClick={handleUpdateClick}>Update</button>;
+    return <button  className='update-book-form-button' onClick={handleUpdateClick} disabled={activeAction!==null && !(activeAction.type !=='update' && activeAction.bookId===book.id)}>Update</button>;
   }
 
   return (

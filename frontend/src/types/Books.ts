@@ -1,3 +1,4 @@
+import { Dispatch, SetStateAction } from "react";
 
 export type Book = {
   id: string;
@@ -5,6 +6,10 @@ export type Book = {
   author: string;
 };
 
+export type ActiveAction={
+  type:'update'|'delete';
+  bookId:string;
+}|null;
 
 export type AddBookVariables = {
   title: string;
@@ -17,6 +22,9 @@ export type GetBooksData = {
 
 export type DeleteConfirmationProps = {
   bookId: string;
+  activeAction:ActiveAction| null;
+  setActiveAction:Dispatch<SetStateAction<ActiveAction|null>>;
+
 };
 
 
@@ -30,6 +38,8 @@ export type DeleteBookVariables = {
 
 export type UpdateBookFormProps = {
   book: Book;
+  activeAction:ActiveAction|null;
+  setActiveAction:Dispatch<SetStateAction<ActiveAction|null>>;
 };
 
 export type UpdateBookData = {

@@ -1,6 +1,5 @@
 import './Books.css';
 import { gql, useMutation } from "@apollo/client";
-import { useState } from "react";
 import type { SyntheticEvent } from "react";
 import type {DeleteConfirmationProps,DeleteBookData,DeleteBookVariables } from "../../types/Books";
 
@@ -26,15 +25,19 @@ const DELETE_BOOK = gql`
   }
 `;
 
-const DeleteConfirmation = ({ bookId }: DeleteConfirmationProps) => {
-  const [deleteIt, setDeleteIt] = useState<boolean>(false);
+const DeleteConfirmation = ({ bookId, activeAction, setActiveAction }: DeleteConfirmationProps) => {
+
+  const deleteIt=activeAction?.type==='delete'&& activeAction?.bookId===bookId;
 
   const handleDeleteButton = () => {
-    setDeleteIt(true);
+    setActiveAction({
+      type:'delete',
+      bookId:bookId
+    });
   };
 
   const handleCancel = () => {
-    setDeleteIt(false);
+    setActiveAction(null);
   };
 
   const [deleteBook, { loading, error }] = useMutation<
@@ -49,20 +52,20 @@ const DeleteConfirmation = ({ bookId }: DeleteConfirmationProps) => {
 
     try {
       await deleteBook({ variables: { id: bookId } });
-      setDeleteIt(false);
+      setActiveAction(null);
     } catch (error) {
       console.error(error);
     }
   };
 
   if (!deleteIt) {
-    return <button  className='delete-book-form-button' onClick={handleDeleteButton}>Delete</button>;
+    return <button  className='delete-book-form-button' onClick={handleDeleteButton} disabled={activeAction!==null && !(activeAction.type !=='delete' && activeAction.bookId===bookId)}>Delete</button>;
   }
 
   return (
 
     <form onSubmit={handleSubmit} className='delete-book-form-container'>
-      <p>Are you sure?</p>
+      <h3>Are you sure?</h3>
 
       <button type="submit" disabled={loading} className='delete-book-form-delete-button'>
         {loading ? "Deleting..." : "Delete"}
