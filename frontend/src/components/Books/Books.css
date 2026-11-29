@@ -62,7 +62,7 @@
     border:1px solid black;
     border-radius: 5px;
 }
-    .update-book-form-element, .delete-book-form-delete-button{
+    .update-book-form-element, .delete-book-form-delete-button, .delete-book-form-cancel-button{
         margin:0 0 25px 0;
         font-size: 1rem;
     }
@@ -100,33 +100,18 @@
 
 @media screen and (min-width: 700px) {
 
+.update-book-form-container, .delete-book-form-container {
+	margin: 10px 0 10px auto;
+	width: 30%;
+}
+
 .update-book-form-container button, .delete-book-form-container button{
-max-width:30%;
+	padding:10px 0;
 }
 
-
-
-/* .update-book-form-container, .delete-book-form-container {
-	
-	flex-wrap: nowrap;
-	justify-content: center;
-	align-content: flex-start;
-	align-items: stretch;
-	margin: 10px 0;
-	border: 1px solid black;
-	border-radius: 5px;
-	padding: 10px 0;
+.update-book-form-submit-button, .update-book-form-cancel-button, .delete-book-form-delete-button, .delete-book-form-cancel-button {
+	flex: 0 1 75%;
 }
-
-.update-book-form-submit-button, .update-book-form-cancel-button, .update-book-form-title, .update-book-form-author{
-	flex: 0 1 23%;
-}
-
-.delete-book-form-delete-button,.delete-book-form-cancel-button {
-	flex: 0 1 32%;
-
-} */
-
 
 
 .form-container button:hover {
