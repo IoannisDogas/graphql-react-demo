@@ -65,7 +65,7 @@ const DeleteConfirmation = ({ bookId, activeAction, setActiveAction }: DeleteCon
   return (
 
     <form onSubmit={handleSubmit} className='delete-book-form-container'>
-      <h3>Are you sure?</h3>
+      <h4>Are you sure, you want to delete this book?</h4>
 
       <button type="submit" disabled={loading} className='delete-book-form-delete-button'>
         {loading ? "Deleting..." : "Delete"}

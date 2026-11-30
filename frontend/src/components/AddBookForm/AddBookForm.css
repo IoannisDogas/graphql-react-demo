@@ -44,18 +44,6 @@
 
 }
 
-@media screen and (min-width: 360px) {
-
-
-
-}
-
-@media screen and (min-width: 480px) {
-
-
-
-}
-
 @media screen and (min-width: 700px) {
 
 .add-book-form-submit-button {
@@ -77,29 +65,10 @@
 
 }
 
-@media screen and (min-width: 1140px) {
-
-
-
-
-}
-
 @media screen and (min-width: 1400px) {
 
 .add-book-form-container {
 	width: 40%;
 }
-
-}
-
-@media screen and (min-width: 2000px) {
-
-
-
-}
-
-@media screen and (min-width: 3000px) {
-
-
 
 }

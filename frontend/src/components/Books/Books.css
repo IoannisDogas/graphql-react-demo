@@ -33,8 +33,13 @@
 	margin: 10px 0;
 	border: 1px solid black;
 	border-radius: 5px;
-	padding: 10px 0;
+	padding: 10px;
 }
+
+.delete-book-form-container h4{
+text-align: center;
+}
+
 
 	.update-book-form-title {
 		order: 0;
@@ -52,22 +57,18 @@
         padding: 5px;
 		}
 
-.update-book-form-submit-button, .update-book-form-cancel-button, .delete-book-form-delete-button,.delete-book-form-cancel-button {
+.update-book-form-submit-button, .update-book-form-cancel-button, .delete-book-form-delete-button, .delete-book-form-cancel-button {
 	order: 0;
-	flex: 0 1 90%;
+	flex: 0 1 65%;
 	align-self: auto;
-	color: white;
-	background-color: navy;
-	padding: 10px 0;
-    border:1px solid black;
-    border-radius: 5px;
 }
-    .update-book-form-element, .delete-book-form-delete-button, .delete-book-form-cancel-button{
-        margin:0 0 25px 0;
-        font-size: 1rem;
-    }
 
-	.form-container {
+.update-book-form-element, .delete-book-form-delete-button, .delete-book-form-cancel-button{
+	margin:0 0 25px 0;
+	font-size: 1rem;
+}
+
+.form-container {
 	text-align: right;
 }
 
@@ -81,38 +82,39 @@
 	color: black;
 	border-radius: 5px;
 	transition: border-radius 0.4s;
-	padding: 15px 10px;
+
+}
+
+.update-book-form-container button, .delete-book-form-container button {
+	padding: 10px 0;
+}
+
+.delete-book-form-button, .update-book-form-button{
+	padding: 15px;
 }
 
 }
 
-@media screen and (min-width: 360px) {
-
-
-
-}
-
-@media screen and (min-width: 480px) {
-
-
-
-}
 
 @media screen and (min-width: 700px) {
 
-.update-book-form-container, .delete-book-form-container {
+	.update-book-form-container, .delete-book-form-container {
 	margin: 10px 0 10px auto;
-	width: 30%;
+	width: 50%;
 }
+
 
 .update-book-form-container button, .delete-book-form-container button{
 	padding:10px 0;
 }
 
 .update-book-form-submit-button, .update-book-form-cancel-button, .delete-book-form-delete-button, .delete-book-form-cancel-button {
-	flex: 0 1 75%;
+	flex: 0 1 30%;
 }
 
+.update-book-form-submit-button, .delete-book-form-delete-button {
+	margin-right: 20px;
+}
 
 .form-container button:hover {
 	border-radius: 20px;
@@ -122,32 +124,8 @@
 
 @media screen and (min-width: 1024px) {
 
-
-
-
-
+.update-book-form-container, .delete-book-form-container {
+	width: 30%;
 }
-
-@media screen and (min-width: 1140px) {
-
-
-
-}
-
-@media screen and (min-width: 1400px) {
-
-
-
-}
-
-@media screen and (min-width: 2000px) {
-
-
-
-}
-
-@media screen and (min-width: 3000px) {
-
-
 
 }
