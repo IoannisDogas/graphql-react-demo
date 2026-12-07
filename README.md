@@ -1,18 +1,11 @@
-# Todo List App
+# Books list app
 
-A todo list that utilises , React.js, Typescript, Json server.
+A list of Books, where Books can be added,deleted and updated utilising, React, Apollo, graphQL and Typescript
 
-Open a terminal targeting the root app directory and initiate "npm run server" to activate the database.
-Then open a second terminal and initiate "npm run dev" to launch the app.
 
-You can see the data on the db.json file.
-
-## Functionality
-
-- View todos: Displays all the todos saved in the app.
-- Add todos: Allows users to add new todos to the list.
-- Edit todos: Allows users to update the text of an existing todo.
-- Delete todos: Allows users to delete a todo after confirming the action.
-- Mark todos as completed: Allows users to mark todos as completed or change them back to incomplete.
-- Sort todos alphabetically: Allows users to sort todos from A to Z, from Z to A, or return to the original order.
-- Sort by completion status: Allows users to display completed or incomplete todos first.
+- **View books:** Fetches and displays the list of books from the backend using Apollo Client and GraphQL.
+- **Add books:** Allows users to add new books by entering a title and author. New books are saved to the backend and displayed in the list.
+- **Edit books:** Allows users to update the title and author of an existing book. Changes are saved to the backend.
+- **Delete books:** Allows users to delete a book after confirming the action.
+- **Manage actions:** Only one book can be edited or deleted at a time. When an update or delete form is opened, the other action buttons are disabled. Selecting a different action closes the previously opened form.
+- **Handle loading and errors:** Displays loading messages while data is being fetched or changes are being saved, and shows error messages if something goes wrong.
