@@ -2,6 +2,7 @@
 
 A list of Books, where Books can be added,deleted and updated utilising, React, Apollo, graphQL and Typescript
 
+## Functionality
 
 - **View books:** Fetches and displays the list of books from the backend using Apollo Client and GraphQL.
 - **Add books:** Allows users to add new books by entering a title and author. New books are saved to the backend and displayed in the list.
