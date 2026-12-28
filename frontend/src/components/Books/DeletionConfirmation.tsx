@@ -1,21 +1,21 @@
-import './Books.css';
-import { gql, useMutation } from "@apollo/client";
+import "./Books.css";
+import { useState } from "react";
 import type { SyntheticEvent } from "react";
-import type {DeleteConfirmationProps,DeleteBookData,DeleteBookVariables } from "../../types/Books";
 
+import type {
+  Book,
+  DeleteConfirmationProps,
+  DeleteBookVariables,
+} from "../../types/Books";
 
+import { graphqlRequest } from "../../api/graphqlRequest";
+import { useBooks } from "../../context/BooksContext";
 
-const GET_BOOKS = gql`
-  query GetBooks {
-    books {
-      id
-      title
-      author
-    }
-  }
-`;
+type DeleteBookData = {
+  deleteBook: Book | null;
+};
 
-const DELETE_BOOK = gql`
+const DELETE_BOOK = `
   mutation DeleteBook($id: ID!) {
     deleteBook(id: $id) {
       id
@@ -25,14 +25,24 @@ const DELETE_BOOK = gql`
   }
 `;
 
-const DeleteConfirmation = ({ bookId, activeAction, setActiveAction }: DeleteConfirmationProps) => {
+const DeleteConfirmation = ({
+  bookId,
+  activeAction,
+  setActiveAction,
+}: DeleteConfirmationProps) => {
+  const { fetchBooks } = useBooks();
 
-  const deleteIt=activeAction?.type==='delete'&& activeAction?.bookId===bookId;
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const deleteIt =
+    activeAction?.type === "delete" &&
+    activeAction.bookId === bookId;
 
   const handleDeleteButton = () => {
     setActiveAction({
-      type:'delete',
-      bookId:bookId
+      type: "delete",
+      bookId,
     });
   };
 
@@ -40,44 +50,66 @@ const DeleteConfirmation = ({ bookId, activeAction, setActiveAction }: DeleteCon
     setActiveAction(null);
   };
 
-  const [deleteBook, { loading, error }] = useMutation<
-    DeleteBookData,
-    DeleteBookVariables
-  >(DELETE_BOOK, {
-    refetchQueries: [{ query: GET_BOOKS }],
-  });
-
   const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     try {
-      await deleteBook({ variables: { id: bookId } });
+      setLoading(true);
+      setError(null);
+
+      const variables: DeleteBookVariables = {
+        id: bookId,
+      };
+
+      await graphqlRequest<DeleteBookData>(DELETE_BOOK, variables);
+
       setActiveAction(null);
+      await fetchBooks();
     } catch (error) {
-      console.error(error);
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong"
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
   if (!deleteIt) {
-    return <button  className='delete-book-form-button' onClick={handleDeleteButton} disabled={activeAction!==null && !(activeAction.type !=='delete' && activeAction.bookId===bookId)}>Delete</button>;
+    return (
+      <button
+        className="delete-book-form-button"
+        onClick={handleDeleteButton}
+        disabled={activeAction !== null}
+      >
+        Delete
+      </button>
+    );
   }
 
   return (
-
-    <form onSubmit={handleSubmit} className='delete-book-form-container'>
+    <form onSubmit={handleSubmit} className="delete-book-form-container">
       <h4>Are you sure, you want to delete this book?</h4>
 
-      <button type="submit" disabled={loading} className='delete-book-form-delete-button'>
+      <button
+        type="submit"
+        disabled={loading}
+        className="delete-book-form-delete-button"
+      >
         {loading ? "Deleting..." : "Delete"}
       </button>
 
-      <button type="button" onClick={handleCancel} className='delete-book-form-cancel-button'>
+      <button
+        type="button"
+        onClick={handleCancel}
+        className="delete-book-form-cancel-button"
+      >
         Cancel
       </button>
 
-      {error && <p>{error.message}</p>}
+      {error && <p>{error}</p>}
     </form>
-
   );
 };
 

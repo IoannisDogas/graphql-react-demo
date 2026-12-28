@@ -1,21 +1,16 @@
-import './AddBookForm.css';
-import { gql, useMutation } from "@apollo/client";
+
+import "./AddBookForm.css";
 import { useState } from "react";
-import type { SyntheticEvent,ChangeEvent } from "react";
-import type { Book,AddBookVariables } from "../../types/Books";
+import type { SyntheticEvent, ChangeEvent } from "react";
+import type { Book, AddBookVariables } from "../../types/Books";
+import { graphqlRequest } from "../../api/graphqlRequest";
+import { useBooks } from "../../context/BooksContext";
 
+type AddBookData = {
+  addBook: Book;
+};
 
-const GET_BOOKS = gql`
-  query GetBooks {
-    books {
-      id
-      title
-      author
-    }
-  }
-`;
-
-const ADD_BOOK = gql`
+const ADD_BOOK = `
   mutation AddBook($title: String!, $author: String!) {
     addBook(title: $title, author: $author) {
       id
@@ -26,45 +21,57 @@ const ADD_BOOK = gql`
 `;
 
 const AddBookForm = () => {
+  const { fetchBooks } = useBooks();
+
   const [title, setTitle] = useState<string>("");
   const [author, setAuthor] = useState<string>("");
 
-  const [addBook, { loading, error }] = useMutation<
-    { addBook: Book },
-    AddBookVariables
-  >(ADD_BOOK, {
-    refetchQueries: [{ query: GET_BOOKS }],
-  });
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (title.trim() !== "" && author.trim() !== "") {
-      try {
-        await addBook({
-          variables: { title, author },
-        });
+    if (title.trim() === "" || author.trim() === "") {
+      return;
+    }
 
-        setAuthor("");
-        setTitle("");
-      } catch (error) {
-        console.error(`Error submitting: ${error}`);
-      }
+    try {
+      setLoading(true);
+      setError(null);
+
+      const variables: AddBookVariables = {
+        title,
+        author,
+      };
+
+      await graphqlRequest<AddBookData>(ADD_BOOK, variables);
+
+      setTitle("");
+      setAuthor("");
+
+      await fetchBooks();
+    } catch (error) {
+      setError(
+        error instanceof Error ? error.message : "Something went wrong"
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
-
   const handleTitleChange = (e: ChangeEvent<HTMLInputElement>) => {
-  setTitle(e.target.value);
-};
+    setTitle(e.target.value);
+  };
 
-const handleAuthorChange = (e: ChangeEvent<HTMLInputElement>) => {
-  setAuthor(e.target.value);
-};
+  const handleAuthorChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setAuthor(e.target.value);
+  };
 
   return (
     <form onSubmit={handleSubmit} className="add-book-form-container">
-      <input className="add-book-form-title add-book-form-element"
+      <input
+        className="add-book-form-title add-book-form-element"
         type="text"
         name="title"
         placeholder="Title"
@@ -72,7 +79,8 @@ const handleAuthorChange = (e: ChangeEvent<HTMLInputElement>) => {
         onChange={handleTitleChange}
       />
 
-      <input className="add-book-form-author add-book-form-element"
+      <input
+        className="add-book-form-author add-book-form-element"
         type="text"
         name="author"
         placeholder="Author"
@@ -80,11 +88,15 @@ const handleAuthorChange = (e: ChangeEvent<HTMLInputElement>) => {
         onChange={handleAuthorChange}
       />
 
-      <button type="submit" disabled={loading} className="add-book-form-submit-button add-book-form-element">
+      <button
+        type="submit"
+        disabled={loading}
+        className="add-book-form-submit-button add-book-form-element"
+      >
         {loading ? "Adding book..." : "Add book"}
       </button>
 
-      {error && <p>{error.message}</p>}
+      {error && <p>{error}</p>}
     </form>
   );
 };

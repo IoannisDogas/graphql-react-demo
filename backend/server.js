@@ -1,40 +1,56 @@
-import { resolvers } from "./resolvers.js";
 import express from "express";
-import { ApolloServer, gql } from "apollo-server-express";
+import cors from "cors";
+import { graphql, buildSchema } from "graphql";
+import { resolvers } from "./resolvers.js";
 import { fileURLToPath } from "url";
 import fs from "fs";
 import path from "path";
 
-// 1. Load schema from schema.graphql
-
+// Get the current directory
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const typeDefs = gql(
+// 1. Load and build the GraphQL schema
+const schema = buildSchema(
   fs.readFileSync(path.join(__dirname, "schema.graphql"), "utf-8"),
 );
 
-// 2. start apollo server
+// 2. Create the Express application
+const app = express();
 
-// Creates an Express app.
+// 3. Middleware
+app.use(cors());
+app.use(express.json());
 
-// Creates an Apollo Server with our schema and resolvers.
+// 4. GraphQL endpoint
+app.post("/graphql", async (req, res) => {
+  const { query, variables } = req.body;
 
-// Starts it on port 4000.
+  try {
+    const result = await graphql({
+      schema,
+      source: query,
+      rootValue: {
+        books: resolvers.Query.books,
+        addBook: resolvers.Mutation.addBook,
+        deleteBook: resolvers.Mutation.deleteBook,
+        updateBook: resolvers.Mutation.updateBook,
+      },
+      variableValues: variables,
+    });
 
-// The API endpoint becomes: http://localhost:4000/graphql.
+    res.json(result);
+  } catch (error) {
+    console.error("GraphQL server error:", error);
+    res.status(500).json({
+      errors: [{ message: "Internal server error" }],
+    });
+  }
+});
 
-const startServer = async () => {
-  const app = express();
-  const server = new ApolloServer({ typeDefs, resolvers });
-  await server.start();
-  server.applyMiddleware({ app });
+// 5. Start the server
+const PORT = 4000;
 
-  app.listen(4000, () => {
-    console.log(
-      `🚀 Server ready at http://localhost:4000${server.graphqlPath}`,
-    );
-  });
-};
-
-startServer();
+app.listen(PORT, () => {
+  console.log(`Server ready at http://localhost:${PORT}/graphql`);
+});

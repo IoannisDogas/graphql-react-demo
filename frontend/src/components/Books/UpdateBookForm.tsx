@@ -1,12 +1,23 @@
-import './Books.css';
-import { gql, useMutation } from "@apollo/client";
+import "./Books.css";
 import { useState } from "react";
 import type { SyntheticEvent, ChangeEvent } from "react";
-import type {UpdateBookFormProps, UpdateBookData,UpdateBookVariables} from "../../types/Books";
 
-const GET_BOOKS = gql`
-  query GetBooks {
-    books {
+import type {
+  Book,
+  UpdateBookFormProps,
+  UpdateBookVariables,
+} from "../../types/Books";
+
+import { graphqlRequest } from "../../api/graphqlRequest";
+import { useBooks } from "../../context/BooksContext";
+
+type UpdateBookData = {
+  updateBook: Book | null;
+};
+
+const UPDATE_BOOK = `
+  mutation UpdateBook($id: ID!, $title: String, $author: String) {
+    updateBook(id: $id, title: $title, author: $author) {
       id
       title
       author
@@ -14,38 +25,52 @@ const GET_BOOKS = gql`
   }
 `;
 
-const UPDATE_BOOK = gql`
-  mutation UpdateBook($id: ID!, $title: String, $author: String) {
-    updateBook(id:$id, title: $title, author: $author) {
-    id
-      title
-      author
-    }
-  }
-`;
+const UpdateBookForm = ({
+  book,
+  activeAction,
+  setActiveAction,
+}: UpdateBookFormProps) => {
+  const { fetchBooks } = useBooks();
 
-const UpdateBookForm = ({ book, activeAction, setActiveAction}: UpdateBookFormProps) => {
   const [title, setTitle] = useState<string>(book.title);
   const [author, setAuthor] = useState<string>(book.author);
-  const isEditing=activeAction?.type==='update' && activeAction.bookId===book.id;
 
-  const [updateBook, { loading, error }] = useMutation<
-    UpdateBookData,
-    UpdateBookVariables
-  >(UPDATE_BOOK, {
-    refetchQueries: [{ query: GET_BOOKS }],
-  });
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const isEditing =
+    activeAction?.type === "update" &&
+    activeAction.bookId === book.id;
 
   const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (title.trim() !== "" && author.trim() !== "") {
-      try {
-        await updateBook({ variables: { id:book.id, title, author } });
-        setActiveAction(null);
-      } catch (error) {
-        console.error(error);
-      }
+    if (title.trim() === "" || author.trim() === "") {
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError(null);
+
+      const variables: UpdateBookVariables = {
+        id: book.id,
+        title,
+        author,
+      };
+
+      await graphqlRequest<UpdateBookData>(UPDATE_BOOK, variables);
+
+      setActiveAction(null);
+      await fetchBooks();
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong"
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -59,8 +84,8 @@ const UpdateBookForm = ({ book, activeAction, setActiveAction}: UpdateBookFormPr
 
   const handleUpdateClick = () => {
     setActiveAction({
-      type:'update',
-      bookId:book.id
+      type: "update",
+      bookId: book.id,
     });
   };
 
@@ -69,13 +94,21 @@ const UpdateBookForm = ({ book, activeAction, setActiveAction}: UpdateBookFormPr
   };
 
   if (!isEditing) {
-    return <button  className='update-book-form-button' onClick={handleUpdateClick} disabled={activeAction!==null && !(activeAction.type !=='update' && activeAction.bookId===book.id)}>Update</button>;
+    return (
+      <button
+        className="update-book-form-button"
+        onClick={handleUpdateClick}
+        disabled={activeAction !== null}
+      >
+        Update
+      </button>
+    );
   }
 
   return (
-
-    <form onSubmit={handleSubmit} className='update-book-form-container'>
-      <input className='update-book-form-title update-book-form-element'
+    <form onSubmit={handleSubmit} className="update-book-form-container">
+      <input
+        className="update-book-form-title update-book-form-element"
         name="title"
         type="text"
         value={title}
@@ -83,7 +116,8 @@ const UpdateBookForm = ({ book, activeAction, setActiveAction}: UpdateBookFormPr
         placeholder="Title"
       />
 
-      <input className='update-book-form-author update-book-form-element'
+      <input
+        className="update-book-form-author update-book-form-element"
         name="author"
         type="text"
         value={author}
@@ -91,15 +125,23 @@ const UpdateBookForm = ({ book, activeAction, setActiveAction}: UpdateBookFormPr
         placeholder="Author"
       />
 
-      <button type="submit" disabled={loading} className='update-book-form-submit-button update-book-form-element'>
+      <button
+        type="submit"
+        disabled={loading}
+        className="update-book-form-submit-button update-book-form-element"
+      >
         {loading ? "Updating..." : "Update"}
       </button>
 
-      <button type="button" onClick={handleCancel}className='update-book-form-cancel-button update-book-form-element'>
+      <button
+        type="button"
+        onClick={handleCancel}
+        className="update-book-form-cancel-button update-book-form-element"
+      >
         Cancel
       </button>
 
-      {error && <span>{error.message}</span>}
+      {error && <span>{error}</span>}
     </form>
   );
 };
