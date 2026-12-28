@@ -1,10 +1,10 @@
-# Books list app
+# Books List App
 
-A list of Books, where Books can be added,deleted and updated utilising, React, Apollo, graphQL and Typescript
+A book management application built with **React, TypeScript, GraphQL and Vite**. It allows users to view, add, update and delete books using a GraphQL API.
 
 ## Functionality
 
-- **View books:** Fetches and displays the list of books from the backend using Apollo Client and GraphQL.
+- **View books:** Fetches and displays the list of books from the backend using GraphQL and the native Fetch API.
 - **Add books:** Allows users to add new books by entering a title and author. New books are saved to the backend and displayed in the list.
 - **Edit books:** Allows users to update the title and author of an existing book. Changes are saved to the backend.
 - **Delete books:** Allows users to delete a book after confirming the action.
