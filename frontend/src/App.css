@@ -2,7 +2,7 @@
     box-sizing: border-box;
 }
 
-.form-container button:disabled{
+.formContainer button:disabled{
   background-color: lightgrey;
   border-color: black;
   border-radius: 0;
@@ -10,7 +10,7 @@
   cursor:default;
 }
 
-.form-container button:disabled:hover{
+.formContainer button:disabled:hover{
   border-radius: 0;
 }
 

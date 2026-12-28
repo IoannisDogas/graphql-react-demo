@@ -1,6 +1,6 @@
 @media screen and (min-width: 320px) {
 
-.book-list {
+.bookList {
 	margin: 50px 0;
 	padding: 0 9%;
 }
@@ -11,19 +11,19 @@
 	margin: 10px 0;
 }
 
-.book-title {
+.bookTitle {
 	font-weight: bold;
 	font-size: 1.4rem;
 	margin: 0 0 2px 0;
 }
 
-.book-author{
+.bookAuthor{
     margin-top: 0;
     font-size: 1rem;
 }
 
 
-.update-book-form-container, .delete-book-form-container {
+.updateBookFormContainer, .deleteBookFormContainer {
 	display: flex;
 	flex-direction: row;
 	flex-wrap: wrap;
@@ -36,47 +36,47 @@
 	padding: 10px;
 }
 
-.delete-book-form-container h4{
+.deleteBookFormContainer h4{
 text-align: center;
 }
 
 
-	.update-book-form-title {
+	.updateBookFormTitle {
 		order: 0;
 		flex: 0 1 90%;
 		align-self: auto;
 		}
 	
-	.update-book-form-author {
+	.updateBookFormAuthor {
 		order: 0;
 		flex: 0 1 90%;
 		align-self: auto;
 		}
 
-    .update-book-form-title, .update-book-form-author {	
+    .updateBookFormTitle, .updateBookFormAuthor {	
         padding: 5px;
 		}
 
-.update-book-form-submit-button, .update-book-form-cancel-button, .delete-book-form-delete-button, .delete-book-form-cancel-button {
+.updateBookFormSubmitButton, .updateBookFormCancelButton, .deleteBookFormDeleteButton, .deleteBookFormCancelButton {
 	order: 0;
 	flex: 0 1 65%;
 	align-self: auto;
 }
 
-.update-book-form-element, .delete-book-form-delete-button, .delete-book-form-cancel-button{
+.updateBookFormElement, .deleteBookFormDeleteButton, .deleteBookFormCancelButton{
 	margin:0 0 25px 0;
 	font-size: 1rem;
 }
 
-.form-container {
+.formContainer {
 	text-align: right;
 }
 
-.update-book-form-button{
+.updateBookFormButton{
 	margin-right:10px;
 }
 
-.form-container button {
+.formContainer button {
 	border: 2px solid navy;
 	background-color: white;
 	color: black;
@@ -85,11 +85,11 @@ text-align: center;
 
 }
 
-.update-book-form-container button, .delete-book-form-container button {
+.updateBookFormContainer button, .deleteBookFormContainer button {
 	padding: 10px 0;
 }
 
-.delete-book-form-button, .update-book-form-button{
+.deleteBookFormButton, .updateBookFormButton{
 	padding: 15px;
 }
 
@@ -98,25 +98,25 @@ text-align: center;
 
 @media screen and (min-width: 700px) {
 
-	.update-book-form-container, .delete-book-form-container {
+	.updateBookFormContainer, .deleteBookFormContainer {
 	margin: 10px 0 10px auto;
 	width: 50%;
 }
 
 
-.update-book-form-container button, .delete-book-form-container button{
+.updateBookFormContainer button, .deleteBookFormContainer button{
 	padding:10px 0;
 }
 
-.update-book-form-submit-button, .update-book-form-cancel-button, .delete-book-form-delete-button, .delete-book-form-cancel-button {
+.updateBookFormSubmitButton, .updateBookFormCancelButton, .deleteBookFormDeleteButton, .deleteBookFormCancelButton {
 	flex: 0 1 30%;
 }
 
-.update-book-form-submit-button, .delete-book-form-delete-button {
+.updateBookFormSubmitButton, .deleteBookFormDeleteButton {
 	margin-right: 20px;
 }
 
-.form-container button:hover {
+.formContainer button:hover {
 	border-radius: 20px;
 }
 
@@ -124,7 +124,7 @@ text-align: center;
 
 @media screen and (min-width: 1024px) {
 
-.update-book-form-container, .delete-book-form-container {
+.updateBookFormContainer, .deleteBookFormContainer {
 	width: 30%;
 }
 

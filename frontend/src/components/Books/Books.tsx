@@ -1,5 +1,5 @@
 
-import "./Books.css";
+import styles from "./Books.module.css";
 import { useState } from "react";
 import UpdateBookForm from "./UpdateBookForm";
 import DeleteConfirmation from "./DeletionConfirmation";
@@ -20,13 +20,13 @@ const Books = () => {
   }
 
   return (
-    <ol className="book-list">
+    <ol className={styles.bookList}>
       {books.map((book) => (
-        <li className="book" key={book.id}>
-          <p className="book-title">{book.title}</p>
-          <p className="book-author">{book.author}</p>
+        <li className={styles.book} key={book.id}>
+          <p className={styles.bookTitle}>{book.title}</p>
+          <p className={styles.bookAuthor}>{book.author}</p>
 
-          <div className="form-container">
+          <div className={styles.formContainer}>
             <UpdateBookForm
               book={book}
               activeAction={activeAction}

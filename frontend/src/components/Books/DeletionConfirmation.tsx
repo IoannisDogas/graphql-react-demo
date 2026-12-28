@@ -1,4 +1,4 @@
-import "./Books.css";
+import styles from "./Books.module.css";
 import { useState } from "react";
 import type { SyntheticEvent } from "react";
 
@@ -79,7 +79,7 @@ const DeleteConfirmation = ({
   if (!deleteIt) {
     return (
       <button
-        className="delete-book-form-button"
+        className={styles.deleteBookFormButton}
         onClick={handleDeleteButton}
         disabled={activeAction !== null}
       >
@@ -89,27 +89,28 @@ const DeleteConfirmation = ({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="delete-book-form-container">
+    <>
+    <form onSubmit={handleSubmit} className={styles.deleteBookFormContainer}>
       <h4>Are you sure, you want to delete this book?</h4>
 
       <button
         type="submit"
         disabled={loading}
-        className="delete-book-form-delete-button"
-      >
+        className={styles.deleteBookFormDeleteButton}>
         {loading ? "Deleting..." : "Delete"}
       </button>
 
       <button
         type="button"
         onClick={handleCancel}
-        className="delete-book-form-cancel-button"
+        className={styles.deleteBookFormCancelButton}
       >
         Cancel
       </button>
 
       {error && <p>{error}</p>}
     </form>
+    </>
   );
 };
 

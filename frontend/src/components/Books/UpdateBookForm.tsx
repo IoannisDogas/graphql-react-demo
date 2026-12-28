@@ -1,4 +1,4 @@
-import "./Books.css";
+import styles from "./Books.module.css";
 import { useState } from "react";
 import type { SyntheticEvent, ChangeEvent } from "react";
 
@@ -96,7 +96,7 @@ const UpdateBookForm = ({
   if (!isEditing) {
     return (
       <button
-        className="update-book-form-button"
+        className={styles.updateBookFormButton}
         onClick={handleUpdateClick}
         disabled={activeAction !== null}
       >
@@ -106,10 +106,10 @@ const UpdateBookForm = ({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="update-book-form-container">
+    <>
+    <form onSubmit={handleSubmit} className={styles.updateBookFormContainer}>
       <input
-        className="update-book-form-title update-book-form-element"
-        name="title"
+        className={`${styles.updateBookFormTitle} ${styles.updateBookFormElement}`} name="title"
         type="text"
         value={title}
         onChange={handleTitleChange}
@@ -117,7 +117,7 @@ const UpdateBookForm = ({
       />
 
       <input
-        className="update-book-form-author update-book-form-element"
+        className={`${styles.updateBookFormAuthor} ${ styles.updateBookFormElement}`}
         name="author"
         type="text"
         value={author}
@@ -128,7 +128,7 @@ const UpdateBookForm = ({
       <button
         type="submit"
         disabled={loading}
-        className="update-book-form-submit-button update-book-form-element"
+        className={`${styles.updateBookFormSubmitButton} ${styles.updateBookFormElement}`}
       >
         {loading ? "Updating..." : "Update"}
       </button>
@@ -136,13 +136,14 @@ const UpdateBookForm = ({
       <button
         type="button"
         onClick={handleCancel}
-        className="update-book-form-cancel-button update-book-form-element"
+        className={`${styles.updateBookFormCancelButton} ${styles.updateBookFormElement}`}
       >
         Cancel
       </button>
 
       {error && <span>{error}</span>}
     </form>
+    </>
   );
 };
 

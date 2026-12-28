@@ -1,5 +1,5 @@
 
-import "./AddBookForm.css";
+import styles from "./AddBookForm.module.css";
 import { useState } from "react";
 import type { SyntheticEvent, ChangeEvent } from "react";
 import type { Book, AddBookVariables } from "../../types/Books";
@@ -69,9 +69,9 @@ const AddBookForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="add-book-form-container">
+    <form onSubmit={handleSubmit} className={styles.addBookFormContainer}>
       <input
-        className="add-book-form-title add-book-form-element"
+        className={`${styles.addBookFormTitle}  ${styles.addBookFormElement}`}
         type="text"
         name="title"
         placeholder="Title"
@@ -80,7 +80,7 @@ const AddBookForm = () => {
       />
 
       <input
-        className="add-book-form-author add-book-form-element"
+        className={`${styles.addBookFormAuthor}  ${styles.addBookFormElement}`}
         type="text"
         name="author"
         placeholder="Author"
@@ -91,7 +91,7 @@ const AddBookForm = () => {
       <button
         type="submit"
         disabled={loading}
-        className="add-book-form-submit-button add-book-form-element"
+        className={`${styles.addBookFormSubmitButton}  ${styles.addBookFormElement}`}
       >
         {loading ? "Adding book..." : "Add book"}
       </button>
