@@ -6,10 +6,7 @@ export type Book = {
   author: string;
 };
 
-export type ActiveAction={
-  type:'update'|'delete';
-  bookId:string;
-}|null;
+export type ActiveAction='update'|'delete'|null;
 
 export type AddBookVariables = {
   title: string;
